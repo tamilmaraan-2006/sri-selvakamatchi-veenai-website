@@ -1,0 +1,202 @@
+.services {
+  padding: 130px 24px 90px;
+  min-height: calc(100vh - 120px);
+  background: rgba(244, 235, 217, 0.72);
+  backdrop-filter: blur(2px);
+  position: relative;
+  overflow: hidden;
+}
+
+.services::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 10% 50%, rgba(212,175,55,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 90% 50%, rgba(212,175,55,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.services-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.services .section-title { color: var(--maroon); }
+.services .section-subtitle { color: var(--text-medium); }
+.services .section-eyebrow {
+  font-family: Cambria, Georgia, serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.services-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 56px;
+}
+
+.service-card {
+  padding: 26px 24px 30px;
+  background: rgba(253, 249, 240, 0.86);
+  border: 1px solid rgba(212,175,55,0.42);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 22px rgba(9, 46, 47, 0.06);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  flex: 0 1 350px;
+  max-width: 375px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.service-card:hover {
+  background: rgba(253, 249, 240, 0.96);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-4px);
+}
+
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-img-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(212,175,55,0.45);
+  margin: 0 auto 20px;
+  box-shadow: 0 4px 16px rgba(9, 46, 47, 0.12);
+}
+
+.service-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.45s ease;
+}
+
+.service-card:hover .service-img {
+  transform: scale(1.05);
+}
+
+.service-card--clickable {
+  cursor: pointer;
+}
+
+.service-more-link {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+  letter-spacing: 0.5px;
+  display: inline-block;
+}
+
+.service-card--clickable:hover .service-more-link {
+  color: var(--maroon);
+}
+
+.service-title {
+  font-family: Cambria, Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--maroon);
+  margin-bottom: 10px;
+  letter-spacing: 0.3px;
+}
+
+.service-desc {
+  font-family: Cambria, Georgia, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-medium);
+  line-height: 1.68;
+}
+
+.service-line {
+  position: absolute;
+  left: 28px;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+
+.services-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 38px 44px;
+  background: rgba(253, 249, 240, 0.88);
+  border: 1.5px solid rgba(212,175,55,0.48);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 28px rgba(9, 46, 47, 0.08);
+}
+
+.services-banner-text h3 {
+  font-family: Cambria, Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--maroon);
+  margin-bottom: 10px;
+}
+
+.services-banner-text p {
+  font-family: Cambria, Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-medium);
+  line-height: 1.65;
+  max-width: 560px;
+}
+
+@media (max-width: 900px) and (min-width: 620px) {
+  .service-card {
+    flex: 0 1 calc(50% - 14px);
+    max-width: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .services { padding: 105px 16px 70px; }
+  .services-banner {
+    flex-direction: column;
+    padding: 30px 22px;
+    text-align: center;
+  }
+  .services-banner-text p { max-width: none; }
+}
+
+@media (max-width: 619px) {
+  .service-card { flex: 1 1 100%; max-width: 100%; }
+}

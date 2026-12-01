@@ -1,0 +1,321 @@
+.products {
+  padding: 130px 24px 90px;
+  min-height: calc(100vh - 120px);
+  background: rgba(240, 225, 192, 0.58);
+  backdrop-filter: blur(1px);
+  position: relative;
+  overflow: hidden;
+}
+
+.products-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(201,168,76,0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(123,31,46,0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.products-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.section-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.category-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 48px;
+}
+
+.cat-tab {
+  padding: 9px 22px;
+  background: rgba(15, 76, 77, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212,175,55,0.4);
+  color: rgba(253, 248, 238, 0.94);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.cat-tab:hover {
+  border-color: var(--gold-light);
+  color: var(--gold-light);
+  background: rgba(9, 46, 47, 0.95);
+}
+
+.cat-tab.active {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  border-color: var(--gold-light);
+  color: var(--maroon-dark);
+  box-shadow: 0 4px 18px rgba(212,175,55,0.35);
+}
+
+.products-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+}
+
+.product-card {
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+  border: none;
+  transition: var(--transition);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 380px;
+  max-width: 400px;
+  width: 100%;
+}
+
+.product-card.hovered {
+  transform: translateY(-6px);
+}
+
+.product-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 5;
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 2px;
+}
+
+.badge-bestseller { background: var(--gold); color: var(--maroon-dark); }
+.badge-popular    { background: var(--maroon); color: var(--gold); }
+.badge-premium    { background: linear-gradient(135deg,#b8860b,#daa520); color: white; }
+.badge-new        { background: #2d7a3c; color: white; }
+
+.product-img-wrap {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 8px 24px rgba(9, 46, 47, 0.14);
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+.product-card.hovered .product-img { transform: scale(1.06); }
+
+.product-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 46, 47, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.product-card.hovered .product-img-overlay { opacity: 1; }
+
+.overlay-btn {
+  color: var(--gold-light);
+  border-color: var(--gold-light);
+}
+
+.product-info {
+  padding: 22px 18px 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(ellipse at center, rgba(253, 249, 240, 0.84) 0%, rgba(253, 249, 240, 0.45) 68%, transparent 100%);
+  border-radius: 12px;
+}
+
+.product-category {
+  font-family: Cambria, Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #8c6312;
+  margin-bottom: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.product-category::before,
+.product-category::after {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.7);
+}
+
+.product-name {
+  font-family: Cambria, Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #6b0f24;
+  margin-bottom: 4px;
+  line-height: 1.35;
+  text-shadow: 0 1px 8px rgba(253, 248, 238, 0.95);
+}
+
+.product-tamil {
+  font-family: Cambria, 'Noto Serif Tamil', Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f4c4d;
+  margin-bottom: 10px;
+}
+
+.product-desc {
+  font-family: Cambria, Georgia, serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #14191a;
+  line-height: 1.7;
+  margin-bottom: 16px;
+  flex: 1;
+  max-width: 350px;
+  text-shadow: 0 1px 6px rgba(253, 248, 238, 0.95);
+}
+
+.product-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+  margin-bottom: 18px;
+}
+
+.feature-tag {
+  font-family: Cambria, Georgia, serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f4c4d;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.product-footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(212,175,55,0.45);
+}
+
+.product-craft {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.craft-label {
+  font-family: Cambria, Georgia, serif;
+  font-size: 12.5px;
+  color: #8c6312;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.craft-value {
+  font-family: Cambria, Georgia, serif;
+  font-size: 15px;
+  color: #6b0f24;
+  font-weight: 700;
+}
+
+.product-btn {
+  padding: 10px 28px;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.products-cta {
+  margin-top: 64px;
+  text-align: center;
+  padding: 48px 32px;
+  background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 100%);
+  border-radius: 4px;
+  border: var(--border-gold);
+}
+
+.products-cta p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: rgba(255,255,255,0.92);
+  margin-bottom: 20px;
+}
+
+.products-cta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) and (min-width: 620px) {
+  .products-grid { gap: 24px; }
+  .product-card {
+    flex: 0 1 calc(50% - 12px);
+    max-width: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .products { padding: 105px 16px 70px; }
+}
+
+@media (max-width: 619px) {
+  .products-grid { gap: 28px; }
+  .product-card { flex: 1 1 100%; max-width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .category-tabs { gap: 6px; }
+  .cat-tab { padding: 7px 14px; font-size: 0.85rem; }
+  .products-cta { padding: 34px 18px; }
+}
